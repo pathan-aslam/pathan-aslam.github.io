@@ -5,23 +5,23 @@ import {readFileSync, writeFileSync} from 'node:fs';
 const pages=[
   [
     "",
-    "Aslam Pathan | Bug Bounty Hunter & Web and API Security Researcher",
-    "Aslam Pathan (Pathan Aslam, 0xaslam_xploit) is a bug bounty hunter from Bhavnagar, India. Explore his web and API security research, Hall of Fame and certificates."
+    "Pathan Aslam | Bug Bounty Hunter & Web and API Security Researcher",
+    "Pathan Aslam (0xaslam_xploit) is a bug bounty hunter from Bhavnagar, India. Explore his web and API security research, Hall of Fame and certificates."
   ],
   [
     "hall-of-fame",
     "Hall of Fame | Pathan Aslam",
-    "Explore security Hall of Fame acknowledgements earned by Aslam Pathan for responsible vulnerability disclosure, with links to the organizations."
+    "Explore security Hall of Fame acknowledgements earned by Pathan Aslam for responsible vulnerability disclosure, with links to the organizations."
   ],
   [
     "certificates",
     "Certificates | Pathan Aslam",
-    "Browse security certificates awarded to Aslam Pathan by Quick Heal, LG Electronics, TOLVYN and other organizations for responsible disclosure."
+    "Browse security certificates awarded to Pathan Aslam by Quick Heal, LG Electronics, TOLVYN and other organizations for responsible disclosure."
   ],
   [
     "appreciation-letters",
     "Appreciation Letters | Pathan Aslam",
-    "Read letters from DSCI, Whir, PodBanter and iAudit Global recognizing Aslam Pathan for responsibly reporting web and API security issues."
+    "Read letters from DSCI, Whir, PodBanter and iAudit Global recognizing Pathan Aslam for responsibly reporting web and API security issues."
   ]
 ];
 const base="https://pathan-aslam.github.io/";
@@ -81,7 +81,7 @@ function recovery(title,description,url){
 for(const [slug,title,description] of pages){
   const file=slug?slug+'.html':'index.html';
   const url=base+(slug?file:'');
-  const keywords='Aslam Pathan, '+topics[slug];
+  const keywords='Pathan Aslam, '+topics[slug];
   const html=template
     .replace(/(<meta\s+name="keywords"\s+content=")[^"]*/,(_,prefix)=>prefix+keywords)
     .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{
