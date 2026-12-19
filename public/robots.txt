@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aslam-pathann.github.io/sitemap.xml
+Sitemap: https://pathan-aslam.github.io/sitemap.xml
