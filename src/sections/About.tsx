@@ -18,7 +18,7 @@ export default function About() {
   return (
     <section id="about" className="border-b border-mist-100/[0.06] py-[clamp(3.5rem,6vw,5.5rem)]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="About" title="Who is Aslam Pathan?" />
+        <SectionHeading eyebrow="About" title="Who is Pathan Aslam?" />
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal delay={0.1}>
