@@ -24,7 +24,7 @@ const pages=[
     "Read letters from DSCI, Whir, PodBanter and iAudit Global recognizing Aslam Pathan for responsibly reporting web and API security issues."
   ]
 ];
-const base="https://aslam-pathann.github.io/";
+const base="https://pathan-aslam.github.io/";
 // Extract shared assets once, retaining their positions in the Vite template.
 function asset(ext, source) {
   const hash=createHash('sha256').update(source).digest('hex').slice(0,12);
