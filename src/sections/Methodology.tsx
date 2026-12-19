@@ -46,19 +46,21 @@ export default function Methodology() {
                 <clipPath id="proxyWindow"><rect x="3" y="27" width="119" height="51"/></clipPath>
                 <linearGradient id="sweepTrail"><stop stopColor="#21e8cc" stopOpacity="0"/><stop offset="1" stopColor="#21e8cc" stopOpacity=".55"/></linearGradient>
               </defs>
-              <g transform="translate(-37 2)" strokeLinejoin="round" strokeLinecap="round">
-                <defs>
-                  <linearGradient id="teamJacket" x2="1" y2="1"><stop stopColor="#252737"/><stop offset=".7" stopColor="#14151f"/><stop offset="1" stopColor="#050910"/></linearGradient>
-                  <radialGradient id="teamSkin" cx="70%" cy="44%" r="65%"><stop stopColor="#ffdbaf"/><stop offset="1" stopColor="#db7c55"/></radialGradient>
-                  <linearGradient id="teamHair" x2=".3" y2="1"><stop stopColor="#493340"/><stop offset="1" stopColor="#100e19"/></linearGradient>
-                </defs>
-                <ellipse cx="163" cy="270" rx="110" ry="8" fill="#010404" opacity=".85"/>
-                <path d="M63 255L49 155Q46 127 75 126L114 130Q135 132 142 164L150 250Z" fill="#080d14" stroke="#607373" strokeWidth="2"/>
-                <path d="M76 250L58 159Q54 133 78 132" stroke="#9bdc38" strokeWidth="3"/>
-                <path d="M81 253Q76 199 105 185L149 184Q177 188 190 228L215 239V255Z" fill="url(#teamJacket)" stroke="#080c12" strokeWidth="3"/>
-                <path d="M88 236Q84 202 108 193L148 210L145 243M151 209L155 227" stroke="#a5ea4b" strokeWidth="2"/>
-                <path d="M91 179Q72 208 132 212L152 201L163 190Z" fill="#1b2939" stroke="#08111b" strokeWidth="3"/>
-                <g className="partnerHead">
+              <defs>
+                <radialGradient id="teamSkin" cx="65%" cy="40%" r="70%"><stop stopColor="#ffdbaf"/><stop offset="1" stopColor="#ea855c"/></radialGradient>
+                <linearGradient id="teamHair" x2=".3" y2="1"><stop stopColor="#493340"/><stop offset="1" stopColor="#100e19"/></linearGradient>
+                <linearGradient id="palmTone" x2="0" y2="1"><stop stopColor="#ffcea0"/><stop offset=".65" stopColor="#ffb388"/><stop offset="1" stopColor="#f08a62"/></linearGradient>
+                <clipPath id="matchingJacket"><path d="M273 244Q276 208 299 192L315 184L378 189L407 234L423 252L350 267L314 267L310 245Z"/></clipPath>
+                <clipPath id="deskKeys"><path d="M342 228H423L412 265H342Z"/></clipPath>
+              </defs>
+              <g strokeLinejoin="round" strokeLinecap="round">
+                <path d="M45 259L32 148Q31 122 60 122L117 126L148 252Z" fill="#080d14" stroke="#718574" strokeWidth="2"/>
+                <path d="M57 255L40 154Q36 130 61 128" stroke="#9bdc38" strokeWidth="3"/>
+                <g transform="translate(-205 0)">
+                  <image href="/research-room.webp" width="1017.3" y="-91.84" height="900" preserveAspectRatio="xMinYMin meet" clipPath="url(#matchingJacket)"/>
+                  <path d="M278 243Q282 266 318 265L318 240Z" fill="#13141b"/>
+                </g>
+                <g transform="translate(-1 -5) scale(1.035)"><g className="partnerHead">
                   <path d="M143 206Q98 198 73 168Q60 153 79 119Q102 69 143 79Q179 86 191 125Q202 169 181 190L155 205Z" fill="#20212e" stroke="#a8e857" strokeWidth="2"/>
                   <path d="M78 161Q94 105 149 99Q181 96 193 132Q207 183 157 205L130 193Z" fill="#10111b"/>
                   <path d="M90 166Q109 109 157 107Q184 106 191 137L186 179Q176 194 153 201Q104 187 90 166" fill="#05070d"/>
@@ -70,21 +72,37 @@ export default function Methodology() {
                   <g fill="#fa806d" opacity=".72"><circle cx="128" cy="169" r="7"/><ellipse cx="175" cy="168" rx="5" ry="6"/></g>
                   <g className="partnerEyes">{[138,169].map(x=><g key={x}><ellipse cx={x} cy="157" rx="5.2" ry="7.8" fill="#100b11"/><circle cx={x+1} cy="154" r="1.9" fill="white"/></g>)}</g>
                 </g>
-                <path d="M117 256L221 253L269 263L161 269Z" fill="#101a21" stroke="#59bd91"/>
-                {[0,1].map(i=><g key={i} transform={i?'translate(-28 5)':''}>
-                  <g className="partnerType" style={{animationDelay:i?'.24s':'0s'}}>
-                    <path d="M170 239Q184 228 195 245L198 251Q196 256 191 252L185 247L190 254Q188 258 183 254L178 249L181 255Q177 258 170 252L159 251Z" fill="url(#teamSkin)" stroke="#512327" strokeWidth="1.5"/>
-                  </g>
-                </g>)}
-                <path d="M102 214Q112 200 125 218L134 232L149 235L145 255Q100 263 102 214" fill="url(#teamJacket)" stroke="#080e15" strokeWidth="3"/>
-                <path d="M109 213Q121 206 131 230M144 235L140 251" stroke="#a5ea4b" strokeWidth="2"/>
-                <path d="M128 261L268 258L263 264L139 267Z" fill="#182633" stroke="#030a12" strokeWidth="2"/>
-                <path d="M177 260L197 199Q198 195 203 195L281 196Q286 196 284 201L264 258Z" fill="url(#teamJacket)" stroke="#90b96b" strokeWidth="1.5"/>
-                <image href="/assets/hunter.svg" x="216" y="212" width="29" height="29" transform="skewX(-12) translate(48 0)"/>
-                <image href="/assets/hunter.svg" x="104" y="216" width="19" height="19"/>
-                <path d="M154 268L255 264" stroke="#afff48" strokeWidth="2" style={{filter:'drop-shadow(0 0 3px #9aff31)'}}/>
-                <path className="toolBar" d="M191 255L255 254" stroke="#acff42" strokeWidth="2"/>
+                </g>
+                <path d="M111 259L244 250L302 262L163 272L111 266Z" fill="#0b1014" stroke="#263732"/>
+                <path d="M209 264L238 191Q239 187 245 187L317 188Q322 188 320 194L298 261Z" fill="#10151c" stroke="#9aaa71" strokeWidth="1.5"/>
+                <image href="/assets/hunter.svg" x="248" y="211" width="32" height="32" transform="skewX(-12) translate(48 0)"/>
+                <path d="M130 267L166 271L298 263" stroke="#aaff54" strokeWidth="2" style={{filter:'drop-shadow(0 0 3px #95ff41)'}}/>
+                <path className="toolBar" d="M227 257L285 254" stroke="#acff42" strokeWidth="2"/>
               </g>
+              {[-205,0].map((offset,person)=>(
+                <g key={offset} transform={'translate('+offset+' 0)'} clipPath="url(#deskKeys)" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M347 251L424 248V264H347Z" fill="#10151b"/>
+                  {[369,380,391,402,413].map((x,i)=><rect key={x} x={x} y="261" width="8" height="1.6" rx=".8" fill="#aeff56" className="tapGlow" style={{animationDelay:-(i*.17+person*.31)+'s'}}/>)}
+                  {[true,false].map(far=>(
+                    <g key={String(far)} transform={far?'translate(391 236) scale(.83)':'translate(358 241)'}>
+                      <g className="typingPalm" style={{animationDelay:-(person*.49+(far ? .72:0))+'s'}}>
+                        <path d="M0 3Q12 -3 22 -2Q33 -2 39 7Q43 14 37 16L28 14Q22 12 17 16Q11 20 0 17Z" fill="url(#palmTone)" stroke="#713727" strokeWidth="1.1"/>
+                        <path d="M7 5Q18 -1 24 1" stroke="#ffe0b9" strokeWidth="1.4"/>
+                        {[0,1,2,3].map((finger)=>(
+                          <g key={finger} transform={'translate('+(29-finger*4.4)+' '+(finger*1.65)+') scale(' + [1,1.02,.94,.76][finger]+')'}>
+                            <g className="typingFinger" style={{animationDuration:(.72+person*.11+finger*.09)+'s',animationDelay:-(finger*.21+person*.37+(far ? .2:0))+'s'}}>
+                              <path d="M0 0Q10 1 13 11Q14 16 10 15Q8 15 7 12Q5 8 0 7" fill="#ffb589" stroke="#b55a40" strokeWidth="1"/>
+                              <path d="M0 1Q6 2 9 6" stroke="#ffdbac" strokeWidth="1.4"/>
+                            </g>
+                          </g>
+                        ))}
+                      </g>
+                    </g>
+                  ))}
+                  <path d="M342 237Q351 235 362 240L359 261L342 263Z" fill="#14151c" stroke="#080911" strokeWidth="2"/>
+                  <path d="M357 241L355 258" stroke="#31313b" strokeWidth="2"/>
+                </g>
+              ))}
               <g transform="matrix(1 -.108 0 1 585 31)">
                 <rect width="118" height="84" rx="3" fill="#041416"/>
                 <path d="M4 18H114" stroke="#20605b"/>
@@ -119,17 +137,6 @@ export default function Methodology() {
                 {Array.from({length:9},(_,i)=><rect key={i} className="toolBar" style={{animationDelay:-i*.16+'s'}} x={43+i*4} y="2" width="3" height="6" fill="#acff3c"/>)}
               </g>
             </svg>
-            <svg className="keyHands" viewBox="570 516 140 88" fill="none">
-              <path d="M576 573H695L687 593H575Z" fill="#0b1116"/>
-              {[618,636,654,672].map((x,i)=><rect key={x} x={x} y="588" width="13" height="3" rx="1" fill="#9fff45" style={{animationDelay:i*.135+'s'}}/>)}
-              <g className="farHand"><path d="M642 566Q666 535 697 541L686 576Q676 567 670 580Q660 586 656 574L641 578Z" fill="#ffb180" stroke="#2c1718" strokeWidth="3"/></g>
-              <g className="nearHand" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M592 558Q625 534 652 552Q665 560 674 578Q673 593 660 586L646 577Q637 591 607 589L593 585Z" fill="#ff996b" stroke="#27161a" strokeWidth="3"/>
-                <path d="M597 559Q624 540 649 553L661 564L641 571L604 582Z" fill="#ffbd91"/>
-                {[0,1,2].map(i=><g className="digit" key={i} style={{animationDelay:i*.11+'s'}}><path d={"M"+(646-i*11)+" "+(555+i*4)+"q16 6 21 23"} stroke="#a84832" strokeWidth="15"/><path d={"M"+(646-i*11)+" "+(554+i*4)+"q16 6 21 23"} stroke="#ffb789" strokeWidth="12"/></g>)}
-              </g>
-              <path d="M570 555 Q596 546 596 556L592 590H570" fill="#14151f" stroke="#080910" strokeWidth="3"/>
-            </svg>
             <div className="monitor" key={step} style={{color:step===3?'#ff777c':'#baff42'}}><CurrentIcon/>{scenes[0]}</div>
           </div>
           <div className="console">
@@ -155,12 +162,15 @@ export default function Methodology() {
 .mission .lab{display:grid;grid-template-columns:2fr 1fr;align-items:center}
 .mission .room{position:relative;overflow:hidden;aspect-ratio:1190/472;container-type:inline-size;mask-image:linear-gradient(to right,black 92%,transparent)}
 .mission .room img{position:absolute;width:140.51%;max-width:none;top:-32%;left:0}
+.mission .typingPalm,.mission .typingFinger{transform-box:fill-box;transform-origin:left center;animation:palmShift 2.8s ease-in-out infinite}
+.mission .typingFinger{animation-name:softPress;transform-origin:8% 25%}
+.mission .tapGlow{animation:keyFlash 1.3s infinite}
+@keyframes palmShift{0%,100%{transform:translate(0,0)}24%{transform:translate(1px,-1px) rotate(-2deg)}43%,52%{transform:translate(2px,0)}73%{transform:translate(-1px,-1px) rotate(-3deg)}}
+@keyframes softPress{0%,52%,100%{transform:rotate(-9deg)}15%{transform:rotate(5deg)}27%{transform:rotate(-5deg)}66%{transform:rotate(-13deg)}78%{transform:rotate(6deg)}}
 .mission .partnerHead{transform-origin:136px 190px;animation:partnerNod 5.2s ease-in-out infinite}
 .mission .partnerEyes{transform-origin:150px 158px;animation:partnerBlink 4.1s infinite}
-.mission .partnerType{transform-origin:163px 243px;animation:partnerTap .48s ease-in-out infinite}
 @keyframes partnerNod{0%,60%,100%{transform:rotate(2deg)}72%,86%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}}
 @keyframes partnerBlink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}
-@keyframes partnerTap{0%,100%{transform:rotate(-8deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2deg)}}
 .mission .toolViews{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:700 10px var(--mono)}
 .mission .radarArm{animation:researchSweep 2.4s linear infinite}
 .mission .pingDot{animation:researchPing 2.4s infinite}
@@ -170,12 +180,6 @@ export default function Methodology() {
 @keyframes researchPing{0%,100%{opacity:1}65%,90%{opacity:.2}}
 @keyframes researchFeed{to{transform:translateY(-50px)}}
 @keyframes researchSignal{from{opacity:.3;transform:scaleX(.4)}to{opacity:1;transform:scaleX(1)}}
-.mission .keyHands{position:absolute;left:47.9%;top:77.33%;width:11.765%;height:auto;clip-path:polygon(0 0,95% 0,78% 100%,0 100%)}
-.mission .nearHand,.mission .farHand,.mission .digit{transform-box:fill-box;transform-origin:left center;animation:keyTap .48s ease-in-out infinite}
-.mission .farHand{animation-delay:-.24s;animation-duration:.57s}
-.mission .digit{animation-duration:.36s}
-.mission .keyHands rect{animation:keyFlash .54s infinite}
-@keyframes keyTap{0%,55%,100%{transform:rotate(-6deg)}25%,76%{transform:rotate(1deg)}85%{transform:rotate(-2deg)}}
 @keyframes keyFlash{0%,70%,100%{opacity:.18}80%{opacity:1;filter:drop-shadow(0 0 3px #adff38)}}
 .mission .monitor{position:absolute;left:55%;top:13%;width:22%;height:28%;background:radial-gradient(#10241b,#020606);display:grid;justify-items:center;align-content:center;font:700 1.65cqw var(--mono);text-transform:uppercase;gap:1cqw;overflow:hidden;transform:rotate(.6deg)}
 .mission .monitor svg{width:4cqw;height:4cqw;filter:drop-shadow(0 0 6px currentColor);animation:labPulse 1.5s infinite alternate}
