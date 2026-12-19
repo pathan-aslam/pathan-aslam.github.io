@@ -85,7 +85,7 @@ export default function Navbar() {
         >
           <span className="pa-brand"><img src="/assets/hunter.svg" alt="" width="64" height="64" /></span>
           <span>
-            ASLAM<span className="text-signal">.</span>PATHAN
+            PATHAN<span className="text-signal">.</span>ASLAM
           </span>
         </a>
 
