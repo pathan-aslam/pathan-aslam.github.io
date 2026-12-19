@@ -39,9 +39,9 @@ export default function Methodology() {
         subtitle="Follow a finding from initial research to responsible disclosure." />
       <div ref={panel} className={'mission '+(paused||!visible?'halt':'')}>
         <div className="lab">
-          <div className="room" aria-hidden="true">
+          <div className="room">
             <img src="/research-room.webp" alt="" />
-            <svg className="toolViews" viewBox="0 0 724 287" fill="none">
+            <svg aria-hidden="true" className="toolViews" viewBox="0 0 724 287" fill="none">
               <defs>
                 <clipPath id="proxyWindow"><rect x="3" y="27" width="119" height="51"/></clipPath>
                 <linearGradient id="sweepTrail"><stop stopColor="#21e8cc" stopOpacity="0"/><stop offset="1" stopColor="#21e8cc" stopOpacity=".55"/></linearGradient>
@@ -137,7 +137,11 @@ export default function Methodology() {
                 {Array.from({length:9},(_,i)=><rect key={i} className="toolBar" style={{animationDelay:-i*.16+'s'}} x={43+i*4} y="2" width="3" height="6" fill="#acff3c"/>)}
               </g>
             </svg>
-            <div className="monitor" key={step} style={{color:step===3?'#ff777c':'#baff42'}}><CurrentIcon/>{scenes[0]}</div>
+            <a className="partnerLink" href="https://pradyumntiwarenexus.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Open pradyumntiwarenexus.github.io in a new tab">
+              <span className="partnerBadge" aria-hidden="true">↗</span>
+              <span className="partnerAddress"><span>https://</span>pradyumntiwarenexus.github.io/ <b>↗</b></span>
+            </a>
+            <div aria-hidden="true" className="monitor" key={step} style={{color:step===3?'#ff777c':'#baff42'}}><CurrentIcon/>{scenes[0]}</div>
           </div>
           <div className="console">
             <small><b>PHASE 0{step+1} / 07</b> ● {paused?'MANUAL':'LIVE'}</small>
@@ -161,6 +165,16 @@ export default function Methodology() {
       <style>{`.mission{--glow:#baff42;background:#030b09;border:1px solid #344632;border-radius:22px;overflow:hidden;color:white;margin-top:30px}
 .mission .lab{display:grid;grid-template-columns:2fr 1fr;align-items:center}
 .mission .room{position:relative;overflow:hidden;aspect-ratio:1190/472;container-type:inline-size;mask-image:linear-gradient(to right,black 92%,transparent)}
+#root .mission .room a.partnerLink{position:absolute;z-index:3;display:block;left:7%;top:24%;width:22%;height:69%;padding:0;margin:0;background:none;border:0;overflow:visible;cursor:pointer;outline:none;border-radius:42% 42% 12% 12%;transition:box-shadow .25s}
+.mission .partnerLink::after{content:'';position:absolute;left:95%;bottom:0;width:48%;height:40%;transform:skewX(-19deg);border-radius:5px}
+.mission .partnerBadge{position:absolute;left:4%;top:3%;display:grid;place-items:center;width:clamp(16px,3.2cqw,26px);aspect-ratio:1;border-radius:50%;border:1px solid #baff45;background:#091410;color:#bcff49;font:bold clamp(12px,2.1cqw,17px) Arial;box-shadow:0 0 9px #afff4555;transition:transform .24s,background .24s}
+.mission .partnerAddress{position:absolute;left:-17%;bottom:104%;display:flex;align-items:center;white-space:nowrap;border:1px solid #baff48;border-radius:8px;padding:.65cqw 1.3cqw;background:linear-gradient(110deg,#102619,#06161b);color:#ecfff7;box-shadow:0 0 16px #aaff4438;font:600 clamp(9px,1.72cqw,14px)/1.6 var(--mono);letter-spacing:0;text-transform:none;opacity:0;visibility:hidden;transform:translateY(5px);transition:opacity .2s,transform .2s,visibility .2s}
+.mission .partnerAddress span{color:#6fffe2}.mission .partnerAddress b{color:#bdff48;margin-left:1cqw}
+.mission .partnerAddress:after{content:'';position:absolute;top:100%;left:0;width:100%;height:3cqw}
+#root .mission .room .partnerLink:is(:hover,:focus-visible,:active){box-shadow:0 0 15px #aaff482e,inset 0 0 18px #6fffd325;outline:1px solid #adff5b99}
+.partnerLink:is(:hover,:focus-visible,:active) .partnerAddress{visibility:visible;opacity:1;transform:none}
+.partnerLink:is(:hover,:focus-visible,:active) .partnerBadge{background:#baff48;color:#061610;transform:scale(1.12)}
+@container(max-width:350px){.mission .partnerAddress{font-size:2.85cqw}}
 .mission .room img{position:absolute;width:140.51%;max-width:none;top:-32%;left:0}
 .mission .typingPalm,.mission .typingFinger{transform-box:fill-box;transform-origin:left center;animation:palmShift 2.8s ease-in-out infinite}
 .mission .typingFinger{animation-name:softPress;transform-origin:8% 25%}
