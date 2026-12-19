@@ -27,7 +27,7 @@
   </g>
   <path d="M100 210L145 195L190 210V255C190 288 170 315 145 323C120 315 100 288 100 255V210Z" stroke="#10B981" stroke-width="3" stroke-linejoin="round" fill="none"/>
   <path d="M124 258L138 272L168 240" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="100" y="400" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#F8FAFC">Aslam Pathan</text>
+  <text x="100" y="400" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="#F8FAFC">Pathan Aslam</text>
   <text x="100" y="450" font-family="Arial, sans-serif" font-size="30" font-weight="500" fill="#34D399">Web &amp; API Security Researcher</text>
   <text x="100" y="495" font-family="monospace" font-size="20" letter-spacing="2" fill="#94A3B8">BUG BOUNTY · RESPONSIBLE DISCLOSURE · TRYHACKME TOP 1%</text>
 </svg>
