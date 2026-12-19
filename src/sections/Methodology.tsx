@@ -46,9 +46,9 @@ export default function Methodology() {
                 <clipPath id="proxyWindow"><rect x="3" y="27" width="119" height="51"/></clipPath>
                 <linearGradient id="sweepTrail"><stop stopColor="#21e8cc" stopOpacity="0"/><stop offset="1" stopColor="#21e8cc" stopOpacity=".55"/></linearGradient>
               </defs>
-              <g strokeLinejoin="round" strokeLinecap="round">
+              <g transform="translate(-37 2)" strokeLinejoin="round" strokeLinecap="round">
                 <defs>
-                  <linearGradient id="teamJacket" x2="1" y2="1"><stop stopColor="#304456"/><stop offset=".7" stopColor="#101922"/><stop offset="1" stopColor="#050910"/></linearGradient>
+                  <linearGradient id="teamJacket" x2="1" y2="1"><stop stopColor="#252737"/><stop offset=".7" stopColor="#14151f"/><stop offset="1" stopColor="#050910"/></linearGradient>
                   <radialGradient id="teamSkin" cx="70%" cy="44%" r="65%"><stop stopColor="#ffdbaf"/><stop offset="1" stopColor="#db7c55"/></radialGradient>
                   <linearGradient id="teamHair" x2=".3" y2="1"><stop stopColor="#493340"/><stop offset="1" stopColor="#100e19"/></linearGradient>
                 </defs>
@@ -56,25 +56,19 @@ export default function Methodology() {
                 <path d="M63 255L49 155Q46 127 75 126L114 130Q135 132 142 164L150 250Z" fill="#080d14" stroke="#607373" strokeWidth="2"/>
                 <path d="M76 250L58 159Q54 133 78 132" stroke="#9bdc38" strokeWidth="3"/>
                 <path d="M81 253Q76 199 105 185L149 184Q177 188 190 228L215 239V255Z" fill="url(#teamJacket)" stroke="#080c12" strokeWidth="3"/>
-                <path d="M88 236Q84 202 108 193L148 210L145 243M151 209L155 227" stroke="#65e8cf" strokeWidth="2"/>
+                <path d="M88 236Q84 202 108 193L148 210L145 243M151 209L155 227" stroke="#a5ea4b" strokeWidth="2"/>
                 <path d="M91 179Q72 208 132 212L152 201L163 190Z" fill="#1b2939" stroke="#08111b" strokeWidth="3"/>
                 <g className="partnerHead">
-                  <circle cx="93" cy="103" r="23" fill="url(#teamHair)" stroke="#100d18" strokeWidth="3"/>
-                  <path d="M74 99Q77 77 102 83M86 91Q94 85 103 91" stroke="#99735b" strokeWidth="2"/>
-                  <path d="M81 155Q61 103 116 90Q166 78 184 115Q192 135 173 171L126 194Q85 187 81 155" fill="url(#teamHair)" stroke="#090d16" strokeWidth="3"/>
-                  <path d="M102 149Q124 147 153 111Q155 128 177 133L181 154Q187 192 151 194Q115 197 102 167Z" fill="url(#teamSkin)" stroke="#281823" strokeWidth="2"/>
-                  <path d="M112 143Q143 133 148 114Q146 134 132 141Q146 141 155 122Q164 137 181 135" fill="#251925"/>
-                  <path d="M120 110Q142 93 166 108M135 110L143 105" stroke="#704349" strokeWidth="3"/>
-                  <path d="M130 143Q136 139 142 142M163 141Q168 138 173 141M148 178Q155 184 161 177" stroke="#372023" strokeWidth="2.6"/>
-                  <g fill="#f57a65" opacity=".7"><ellipse cx="128" cy="171" rx="8" ry="5"/><ellipse cx="174" cy="169" rx="6" ry="4"/></g>
-                  <g className="partnerEyes">{[139,170].map(x=><g key={x}><ellipse cx={x} cy="158" rx="4.7" ry="7.5" fill="#140d16"/><circle cx={x+1} cy="155" r="1.8" fill="white"/></g>)}</g>
-                  <g stroke="#101b27" strokeWidth="3"><rect x="120" y="147" width="31" height="21" rx="8"/><rect x="157" y="146" width="26" height="21" rx="8"/><path d="M151 154Q154 152 157 154M120 152L101 148"/></g>
-                  <path d="M124 154L128 150M161 153L165 149" stroke="#eaffff" strokeWidth="2"/>
-                  <path d="M91 147C74 103 124 72 159 98" stroke="#0a111c" strokeWidth="10"/>
-                  <path d="M87 139C81 103 122 76 154 94" stroke="#91ee80" strokeWidth="2"/>
-                  <rect x="80" y="135" width="30" height="41" rx="13" fill="#111e2b" stroke="#050813" strokeWidth="3"/>
-                  <ellipse cx="93" cy="155" rx="9" ry="14" stroke="#5af5d2" strokeWidth="2"/>
-                  <path d="M91 151L96 155L91 159" stroke="#abff53" strokeWidth="2"/>
+                  <path d="M143 206Q98 198 73 168Q60 153 79 119Q102 69 143 79Q179 86 191 125Q202 169 181 190L155 205Z" fill="#20212e" stroke="#a8e857" strokeWidth="2"/>
+                  <path d="M78 161Q94 105 149 99Q181 96 193 132Q207 183 157 205L130 193Z" fill="#10111b"/>
+                  <path d="M90 166Q109 109 157 107Q184 106 191 137L186 179Q176 194 153 201Q104 187 90 166" fill="#05070d"/>
+                  <path d="M81 132Q108 74 151 83M122 110Q166 83 189 121" stroke="#c1ff67" strokeWidth="1.5"/>
+                  <path d="M113 151Q105 145 103 157Q102 166 114 166Q125 188 153 190Q186 189 181 154L178 129L149 117L119 129Z" fill="url(#teamSkin)"/>
+                  <path d="M111 157Q98 132 129 117Q145 103 164 109Q178 105 190 118Q192 126 177 128L181 143Q176 136 169 128Q157 131 149 121Q143 134 129 131Q136 128 135 123Q118 128 115 149Z" fill="url(#teamHair)"/>
+                  <path d="M131 117Q142 108 151 112M157 113Q168 123 182 117" stroke="#714137" strokeWidth="3"/>
+                  <path d="M129 143Q135 138 141 142M163 141Q168 138 173 141M146 174Q154 183 162 174" stroke="#261519" strokeWidth="2.7"/>
+                  <g fill="#fa806d" opacity=".72"><circle cx="128" cy="169" r="7"/><ellipse cx="175" cy="168" rx="5" ry="6"/></g>
+                  <g className="partnerEyes">{[138,169].map(x=><g key={x}><ellipse cx={x} cy="157" rx="5.2" ry="7.8" fill="#100b11"/><circle cx={x+1} cy="154" r="1.9" fill="white"/></g>)}</g>
                 </g>
                 <path d="M117 256L221 253L269 263L161 269Z" fill="#101a21" stroke="#59bd91"/>
                 {[0,1].map(i=><g key={i} transform={i?'translate(-28 5)':''}>
@@ -83,10 +77,12 @@ export default function Methodology() {
                   </g>
                 </g>)}
                 <path d="M102 214Q112 200 125 218L134 232L149 235L145 255Q100 263 102 214" fill="url(#teamJacket)" stroke="#080e15" strokeWidth="3"/>
-                <path d="M109 213Q121 206 131 230M144 235L140 251" stroke="#62ebbe" strokeWidth="2"/>
+                <path d="M109 213Q121 206 131 230M144 235L140 251" stroke="#a5ea4b" strokeWidth="2"/>
                 <path d="M128 261L268 258L263 264L139 267Z" fill="#182633" stroke="#030a12" strokeWidth="2"/>
                 <path d="M177 260L197 199Q198 195 203 195L281 196Q286 196 284 201L264 258Z" fill="url(#teamJacket)" stroke="#90b96b" strokeWidth="1.5"/>
-                <path d="M216 231L210 226L219 220M239 221L245 226L236 232M232 217L222 235" stroke="#75ffda" strokeWidth="3"/>
+                <image href="/assets/hunter.svg" x="216" y="212" width="29" height="29" transform="skewX(-12) translate(48 0)"/>
+                <image href="/assets/hunter.svg" x="104" y="216" width="19" height="19"/>
+                <path d="M154 268L255 264" stroke="#afff48" strokeWidth="2" style={{filter:'drop-shadow(0 0 3px #9aff31)'}}/>
                 <path className="toolBar" d="M191 255L255 254" stroke="#acff42" strokeWidth="2"/>
               </g>
               <g transform="matrix(1 -.108 0 1 585 31)">
