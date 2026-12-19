@@ -41,6 +41,45 @@ export default function Methodology() {
         <div className="lab">
           <div className="room" aria-hidden="true">
             <img src="/research-room.webp" alt="" />
+            <svg className="toolViews" viewBox="0 0 724 287" fill="none">
+              <defs>
+                <clipPath id="proxyWindow"><rect x="3" y="27" width="119" height="51"/></clipPath>
+                <linearGradient id="sweepTrail"><stop stopColor="#21e8cc" stopOpacity="0"/><stop offset="1" stopColor="#21e8cc" stopOpacity=".55"/></linearGradient>
+              </defs>
+              <g transform="matrix(1 -.108 0 1 585 31)">
+                <rect width="118" height="84" rx="3" fill="#041416"/>
+                <path d="M4 18H114" stroke="#20605b"/>
+                <text x="5" y="13" fontSize="13" fill="#70ffe4">Nmap</text>
+                <text x="81" y="12" fill="#99cfc9" fontSize="8">DEMO</text>
+                <g transform="translate(33 50)" stroke="#21615c" strokeWidth=".8">
+                  {[9,18,26].map(n=><circle key={n} r={n}/>)}
+                  <path d="M-26 0H26M0 -26V26"/>
+                  <g className="radarArm"><path d="M0 0V-26A26 26 0 0 1 26 0Z" fill="url(#sweepTrail)" stroke="none"/><path d="M0 0H26" stroke="#9bfff1"/></g>
+                  {[[15,6],[-9,13],[-6,-11],[12,-16]].map(([x,y],i)=><circle className="pingDot" style={{animationDelay:i*.6+'s'}} key={i} cx={x} cy={y} r="2" fill="#bdff57"/>)}
+                </g>
+                <text x="66" y="38" fontSize="9" fill="#dbfffb">LAB 0{step+1}</text>
+                {[28,40,19,33].map((n,i)=><rect key={i} className="toolBar" style={{animationDelay:-i*.32+'s'}} x="66" y={46+i*7} width={n} height="3" rx="1" fill="#42e8cd"/>)}
+              </g>
+              <g transform="matrix(1 -.034 0 1 533 137)">
+                <rect width="125" height="80" rx="3" fill="#10151c"/>
+                <rect width="125" height="16" rx="2" fill="#fa813e"/>
+                <text x="5" y="12" fontSize="11" fill="#171312">Burp Suite</text>
+                <text x="93" y="11" fontSize="7" fill="#171312">DEMO</text>
+                <text x="5" y="25" fontSize="7.5" fill="#ffac77">Proxy   /   HTTP history</text>
+                <g clipPath="url(#proxyWindow)"><g className="proxyFeed">
+                  {Array.from({length:10},(_,i)=><g key={i} transform={'translate(0 '+(28+i*10)+')'}>
+                    <rect width="124" height="9" fill={i%5===1?'#583821':'#18222b'}/>
+                    <text x="4" y="7" fontSize="7.5" fill="#e0edf7">{['GET','POST','GET','GET','POST'][i%5]}</text>
+                    <text x="33" y="7" fontSize="7.5" fill="#b6c9d6">{['/home','/demo','/profile','/assets','/notes'][i%5]}</text>
+                    <text x="99" y="7" fontSize="7.5" fill="#88f8ae">{i%5===1?'201':'200'}</text>
+                  </g>)}
+                </g></g>
+              </g>
+              <g transform="matrix(1 -.05 -.28 1 434 251)">
+                <text x="1" y="7" fontSize="8" fill="#c1ff63">{['SCOPE','MAP','LIST','TEST','CHECK','IMPACT','REPORT'][step]}</text>
+                {Array.from({length:9},(_,i)=><rect key={i} className="toolBar" style={{animationDelay:-i*.16+'s'}} x={43+i*4} y="2" width="3" height="6" fill="#acff3c"/>)}
+              </g>
+            </svg>
             <svg className="keyHands" viewBox="570 516 140 88" fill="none">
               <path d="M576 573H695L687 593H575Z" fill="#0b1116"/>
               {[618,636,654,672].map((x,i)=><rect key={x} x={x} y="588" width="13" height="3" rx="1" fill="#9fff45" style={{animationDelay:i*.135+'s'}}/>)}
@@ -77,6 +116,15 @@ export default function Methodology() {
 .mission .lab{display:grid;grid-template-columns:2fr 1fr;align-items:center}
 .mission .room{position:relative;overflow:hidden;aspect-ratio:1190/472;container-type:inline-size;mask-image:linear-gradient(to right,black 92%,transparent)}
 .mission .room img{position:absolute;width:140.51%;max-width:none;top:-32%;left:0}
+.mission .toolViews{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font:700 10px var(--mono)}
+.mission .radarArm{animation:researchSweep 2.4s linear infinite}
+.mission .pingDot{animation:researchPing 2.4s infinite}
+.mission .proxyFeed{animation:researchFeed 3s linear infinite}
+.mission .toolBar{transform-box:fill-box;transform-origin:left center;animation:researchSignal 1.25s ease-in-out infinite alternate}
+@keyframes researchSweep{to{transform:rotate(360deg)}}
+@keyframes researchPing{0%,100%{opacity:1}65%,90%{opacity:.2}}
+@keyframes researchFeed{to{transform:translateY(-50px)}}
+@keyframes researchSignal{from{opacity:.3;transform:scaleX(.4)}to{opacity:1;transform:scaleX(1)}}
 .mission .keyHands{position:absolute;left:47.9%;top:77.33%;width:11.765%;height:auto;clip-path:polygon(0 0,95% 0,78% 100%,0 100%)}
 .mission .nearHand,.mission .farHand,.mission .digit{transform-box:fill-box;transform-origin:left center;animation:keyTap .48s ease-in-out infinite}
 .mission .farHand{animation-delay:-.24s;animation-duration:.57s}
