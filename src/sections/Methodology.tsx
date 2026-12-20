@@ -40,6 +40,7 @@ export default function Methodology() {
       <div ref={panel} className={'mission '+(paused||!visible?'halt':'')}>
         <div className="lab">
           <div className="room">
+            <div className="deskScene">
             <img src="/research-room.webp" alt="" />
             <svg aria-hidden="true" className="toolViews" viewBox="0 0 724 287" fill="none">
               <defs>
@@ -74,7 +75,7 @@ export default function Methodology() {
                 </g>
                 </g>
                 <path d="M111 259L244 250L302 262L163 272L111 266Z" fill="#0b1014" stroke="#263732"/>
-                <path d="M209 264L238 191Q239 187 245 187L317 188Q322 188 320 194L298 261Z" fill="#10151c" stroke="#9aaa71" strokeWidth="1.5"/>
+                <path d="M209 264L238 191Q239 187 245 187L317 188Q322 188 320 194L298 261Z" fill="#10151c" stroke="#718778" stroke="#9aaa71" strokeWidth="1.5"/>
                 <image href="/assets/hunter.svg" x="248" y="211" width="32" height="32" transform="skewX(-12) translate(48 0)"/>
                 <path d="M130 267L166 271L298 263" stroke="#aaff54" strokeWidth="2" style={{filter:'drop-shadow(0 0 3px #95ff41)'}}/>
                 <path className="toolBar" d="M227 257L285 254" stroke="#acff42" strokeWidth="2"/>
@@ -103,8 +104,8 @@ export default function Methodology() {
                   <path d="M357 241L355 258" stroke="#31313b" strokeWidth="2"/>
                 </g>
               ))}
-              <g transform="matrix(1 -.108 0 1 585 31)">
-                <rect width="118" height="84" rx="3" fill="#041416"/>
+              <g transform="matrix(.86 .07 0 .95 -107 31)">
+                <rect width="118" height="84" rx="3" fill="#041416" stroke="#43897b"/>
                 <path d="M4 18H114" stroke="#20605b"/>
                 <text x="5" y="13" fontSize="13" fill="#70ffe4">Nmap</text>
                 <text x="81" y="12" fill="#99cfc9" fontSize="8">DEMO</text>
@@ -117,7 +118,7 @@ export default function Methodology() {
                 <text x="66" y="38" fontSize="9" fill="#dbfffb">LAB 0{step+1}</text>
                 {[28,40,19,33].map((n,i)=><rect key={i} className="toolBar" style={{animationDelay:-i*.32+'s'}} x="66" y={46+i*7} width={n} height="3" rx="1" fill="#42e8cd"/>)}
               </g>
-              <g transform="matrix(1 -.034 0 1 533 137)">
+              <g transform="matrix(.81 .04 0 1 -107 132)">
                 <rect width="125" height="80" rx="3" fill="#10151c"/>
                 <rect width="125" height="16" rx="2" fill="#fa813e"/>
                 <text x="5" y="12" fontSize="11" fill="#171312">Burp Suite</text>
@@ -142,6 +143,11 @@ export default function Methodology() {
               <span className="partnerAddress"><span>https://</span>pradyumntiwarenexus.github.io/ <b>↗</b></span>
             </a>
             <div aria-hidden="true" className="monitor" key={step} style={{color:step===3?'#ff777c':'#baff42'}}><CurrentIcon/>{scenes[0]}</div>
+            </div>
+            <div className="bountyChat" aria-hidden="true">
+              <div className="lineFound">I found <strong>XSS!</strong></div>
+              <div className="lineReply">Nice! Let’s collab!</div>
+            </div>
           </div>
           <div className="console">
             <small><b>PHASE 0{step+1} / 07</b> ● {paused?'MANUAL':'LIVE'}</small>
@@ -175,6 +181,20 @@ export default function Methodology() {
 .partnerLink:is(:hover,:focus-visible,:active) .partnerAddress{visibility:visible;opacity:1;transform:none}
 .partnerLink:is(:hover,:focus-visible,:active) .partnerBadge{background:#baff48;color:#061610;transform:scale(1.12)}
 @container(max-width:350px){.mission .partnerAddress{font-size:2.85cqw}}
+.mission .deskScene{position:absolute;inset:0 0 0 15.5%;width:100%;height:100%}
+.mission .room{background:linear-gradient(100deg,#0e1d20,#020706 16%)}
+.mission .deskScene .toolViews{overflow:visible}
+.mission .bountyChat{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .15s}
+.mission .room:has(.partnerLink:is(:hover,:focus-visible,:active)) .bountyChat{opacity:0}
+.mission .bountyChat>div{position:absolute;bottom:79%;white-space:nowrap;padding:1.05cqw 1.55cqw;border:1px solid var(--tone);border-radius:1.7cqw;background:#071313f7;box-shadow:0 4px 12px #0009,0 0 10px color-mix(in srgb,var(--tone) 25%,transparent);font:700 clamp(10px,2.2cqw,18px)/1.2 system-ui,sans-serif;color:#f7fff8;text-align:center;transform-origin:50% 100%}
+.mission .bountyChat>div:after{content:'';position:absolute;top:100%;left:48%;width:1.45cqw;height:1.45cqw;transform:translateY(-50%) rotate(45deg);background:#071313;border:solid var(--tone);border-width:0 1px 1px 0}
+.mission .lineFound{--tone:#bdff46;left:65%;transform:translateX(-50%);animation:foundTalk 7s ease-in-out infinite}
+.mission .lineFound strong{color:var(--tone)}
+.mission .lineReply{--tone:#63ffe0;left:34%;transform:translateX(-50%);animation:replyTalk 7s ease-in-out infinite}
+.mission .bountyChat .lineReply{color:#8affeb}
+@keyframes foundTalk{0%,94%,100%{opacity:0;transform:translate(-50%,5px) scale(.92)}6%,84%{opacity:1;transform:translateX(-50%)}}
+@keyframes replyTalk{0%,34%,98%,100%{opacity:0;transform:translate(-50%,5px) scale(.92)}40%,90%{opacity:1;transform:translateX(-50%)}}
+@container(max-width:440px){.mission .lineReply{left:30%}.mission .lineFound{left:67%}.mission .bountyChat>div{font-size:3cqw}}
 .mission .room img{position:absolute;width:140.51%;max-width:none;top:-32%;left:0}
 .mission .typingPalm,.mission .typingFinger{transform-box:fill-box;transform-origin:left center;animation:palmShift 2.8s ease-in-out infinite}
 .mission .typingFinger{animation-name:softPress;transform-origin:8% 25%}
