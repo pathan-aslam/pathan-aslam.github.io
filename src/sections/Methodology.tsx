@@ -75,7 +75,7 @@ export default function Methodology() {
                 </g>
                 </g>
                 <path d="M111 259L244 250L302 262L163 272L111 266Z" fill="#0b1014" stroke="#263732"/>
-                <path d="M209 264L238 191Q239 187 245 187L317 188Q322 188 320 194L298 261Z" fill="#10151c" stroke="#718778" stroke="#9aaa71" strokeWidth="1.5"/>
+                <path d="M209 264L238 191Q239 187 245 187L317 188Q322 188 320 194L298 261Z" fill="#10151c" stroke="#9aaa71" strokeWidth="1.5"/>
                 <image href="/assets/hunter.svg" x="248" y="211" width="32" height="32" transform="skewX(-12) translate(48 0)"/>
                 <path d="M130 267L166 271L298 263" stroke="#aaff54" strokeWidth="2" style={{filter:'drop-shadow(0 0 3px #95ff41)'}}/>
                 <path className="toolBar" d="M227 257L285 254" stroke="#acff42" strokeWidth="2"/>
