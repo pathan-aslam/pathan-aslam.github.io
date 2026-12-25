@@ -18,13 +18,6 @@ const profiles: Profile[] = [
     "url": "https://profile.hackthebox.com/"
   },
   {
-    "name": "Cyber Com Olho",
-    "note": "Vulnerability Research & Bug Bounty",
-    "logo": "comolho.png",
-    "handle": "pathanaslam1280",
-    "url": "https://cyber.comolho.com/researcher/profile/pathanaslam1280/"
-  },
-  {
     "name": "HackerOne",
     "note": "Responsible Vulnerability Disclosure",
     "logo": "hackerone.svg",
@@ -46,7 +39,7 @@ export default function SecurityProfiles(){
       #security-profiles{padding:clamp(48px,6vw,86px) 0;border-bottom:1px solid var(--edge)}
       #security-profiles .profiles-command{color:var(--lime);font:500 14px var(--mono);letter-spacing:.04em}
       #root #security-profiles h2:before{display:none}
-      #security-profiles .profile-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+      #security-profiles .profile-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
       #security-profiles .profile-card{display:flex;flex-direction:column;position:relative;padding:18px 15px;border-radius:14px;border:1px solid #364235;background:linear-gradient(145deg,#172016,#0b0f0d 68%);transition:.25s}
       #security-profiles a.profile-card:is(:hover,:focus-visible){transform:translateY(-5px);border-color:var(--lime);box-shadow:0 12px 32px #baff4214}
       .profile-card img{width:50px;height:50px;border-radius:12px;padding:9px;object-fit:contain;background:#fff;transition:.3s}
@@ -57,8 +50,13 @@ export default function SecurityProfiles(){
       #security-profiles h3{font-size:19px;font-weight:600;margin:20px 0 8px;color:#f6faf3}
       #security-profiles .profile-note{font:14px/1.55 Inter,sans-serif;color:#bac6bc;margin:0 0 22px}
       #security-profiles .profile-user{margin-top:auto;border-top:1px solid #394334;padding-top:14px;font:500 12px var(--mono);color:var(--lime);overflow-wrap:anywhere}
-      @media(max-width:1050px){#security-profiles .profile-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-      @media(max-width:720px){#security-profiles .profile-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(prefers-reduced-motion:no-preference){
+        #security-profiles .profile-card{overflow:hidden}
+        #security-profiles .profile-card::before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--lime),transparent);box-shadow:0 0 14px #baff4577;pointer-events:none;opacity:0}
+        #security-profiles .profile-card:is(:hover,:focus-visible)::before{animation:profileScan .75s ease-out}
+        @keyframes profileScan{0%{top:0;opacity:0}20%{opacity:.8}100%{top:100%;opacity:0}}
+      }
+      @media(max-width:960px){#security-profiles .profile-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:480px){#security-profiles .profile-list{grid-template-columns:1fr}#security-profiles .profile-card{padding-left:80px}#security-profiles .profile-card img{position:absolute;left:14px}#security-profiles h3{margin:0 22px 6px 0}#security-profiles .profile-note{margin-bottom:12px}}
       @media(prefers-reduced-motion:reduce){#security-profiles .profile-card,#security-profiles .profile-card *{transition:none!important;transform:none!important}}
       #security-profiles .profile-action{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin-top:14px;border:1px solid #bfff4266;border-radius:8px;background:#bdff4209;font:600 12px var(--mono);color:var(--lime)}
