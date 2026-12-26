@@ -367,3 +367,46 @@ body {
 #root footer .border-t > p:first-child{font-size:clamp(14px,1.12vw,16px);line-height:1.6;text-wrap:balance;font-weight:500}
 #root footer .border-t > p:last-child{flex-shrink:0}
 #root footer .border-t > p:first-child:hover{color:#e1ffa7!important}
+
+/* Shared card lighting, scoped to the three homepage collections */
+#root :is(#arsenal,#focus,section:has(.practice-logo)) .glass-card{
+  overflow:hidden;border-color:#34432f;background:radial-gradient(ellipse at top left,#1a2919,transparent 70%),#0b100e;
+  box-shadow:inset 0 1px #fff1,0 8px 22px #0003;
+}
+#root :is(#arsenal,#focus,section:has(.practice-logo)) .glass-card:is(:hover,:active,:focus-within){border-color:#baff45aa;box-shadow:0 14px 32px #0006,0 0 22px #baff4518}
+#root :is(#arsenal,#focus,section:has(.practice-logo)) .glass-card-sheen{background:radial-gradient(210px circle at var(--mx) var(--my),#baff4526,transparent)}
+#root :is(#arsenal,#focus,section:has(.practice-logo)) .glass-card:is(:hover,:active) h3{color:#baff45}
+/* Arsenal keycaps */
+#root #arsenal .glass-card h3{font-size:19px}
+#root #arsenal .glass-card .chip-hover{font-size:14px;line-height:1.4;border-color:#43513c;color:#dce9d5;background:linear-gradient(#202c1e,#111910);box-shadow:0 3px #050805,inset 0 1px #ffffff0d;padding:7px 11px}
+#root #arsenal .glass-card .chip-hover:is(:hover,:active){color:#102000;background:#baff45;border-color:#d8ff93;box-shadow:0 3px #648828,0 0 18px #baff4530}
+#root #arsenal .glass-card .chip-hover:is(:hover,:active)::before{background:#1a3300;box-shadow:none}
+/* Focus grid and sweep */
+#root #focus .glass-card{background-image:linear-gradient(110deg,#132111cc,transparent),linear-gradient(#bcff4507 1px,transparent 1px),linear-gradient(90deg,#bcff4507 1px,transparent 1px);background-size:auto,22px 22px,22px 22px}
+#root #focus .glass-card p{color:#bdcaba;font-size:15px}
+#root #focus .glass-card .h-11{border-color:#baff4555;background:#baff4512}
+#root #focus .glass-card svg{color:#baff45}
+/* Platform badges */
+#root .glass-card:has(.practice-logo){align-items:center;text-align:center;padding:32px 16px 20px;gap:26px;background:radial-gradient(ellipse at 50% 30%,#22341c,#0b110d 72%)}
+#root .practice-logo::before{content:'';position:absolute;inset:-11px;border-radius:25px;border:1px solid #baff4538;border-top-color:#baff45;border-bottom-color:#baff45;pointer-events:none}
+#root .glass-card:has(.practice-logo) h3{font-size:18px;line-height:1.25;text-wrap:balance}
+#root .glass-card:has(.practice-logo) p{color:#b9c9ad;letter-spacing:.09em;font-size:12px}
+@media(min-width:640px) and (max-width:1023px){
+  :is(#focus,section:has(.practice-logo)) .mt-9.grid>:last-child:nth-child(odd){grid-column:span 2}
+}
+@media(min-width:1024px){
+  #focus .mt-9.grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #focus .mt-9.grid>*{grid-column:span 2}
+  #focus .mt-9.grid>:nth-child(n+4){grid-column:span 3}
+  section:has(.practice-logo) .mt-9.grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  section:has(.practice-logo) .mt-9.grid>*{grid-column:span 3}
+  section:has(.practice-logo) .mt-9.grid>:nth-child(n+5){grid-column:span 4}
+}
+@media(prefers-reduced-motion:no-preference){
+  #root #focus .glass-card-sheen::after{content:'';position:absolute;inset:0 0 auto;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#baff45,transparent);box-shadow:0 -10px 24px #baff4555}
+  #root #focus .glass-card:is(:hover,:active) .glass-card-sheen::after{animation:focusSweep .85s ease-out}
+  @keyframes focusSweep{0%{top:0;opacity:0}25%{opacity:1}100%{top:100%;opacity:0}}
+  #root #focus .glass-card .h-11,#root .practice-logo::before{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+  #root #focus .glass-card:is(:hover,:active) .h-11{transform:rotate(-8deg) scale(1.12);box-shadow:0 0 20px #baff4533}
+  #root .glass-card:is(:hover,:active) .practice-logo::before{transform:rotate(90deg);box-shadow:0 0 18px #baff4533}
+}
