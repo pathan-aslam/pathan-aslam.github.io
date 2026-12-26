@@ -20,9 +20,9 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow="About" title="Who is Pathan Aslam?" />
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-6 grid gap-6 lg:gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal delay={0.1}>
-            <div className="space-y-4 text-lg leading-relaxed text-mist-200">
+            <div className="flex h-full flex-col justify-between gap-4 text-lg leading-relaxed text-mist-200">
               {profile.aboutLong.split("\n\n").map((paragraph,i) => (
                 <p key={i} className={i===0 ? "text-mist-100" : undefined}>{paragraph}</p>
               ))}
@@ -30,14 +30,14 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.18}>
-            <div ref={ref} onMouseMove={onMouseMove} className="glass-card rounded-2xl p-6">
+            <div ref={ref} onMouseMove={onMouseMove} className="glass-card flex h-full flex-col rounded-2xl p-4">
               <span className="glass-card-sheen" aria-hidden="true" />
               <h3 className="relative z-[1] font-mono text-xs uppercase tracking-[0.2em] text-mist-500">
                 Primary Interests
               </h3>
               <style>{`
-                .interest-list{display:grid;gap:9px;margin-top:18px;position:relative;z-index:1}
-                .interest-list li{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #35402e;border-radius:10px;background:linear-gradient(110deg,#1b2416,#0c100b);color:#edf4e5;font:500 15px/1.35 'Space Grotesk',sans-serif}
+                .interest-list{display:grid;flex:1;grid-auto-rows:1fr;gap:8px;margin-top:12px;position:relative;z-index:1}
+                .interest-list li{display:flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid #35402e;border-radius:10px;background:linear-gradient(110deg,#1b2416,#0c100b);color:#edf4e5;font:500 15px/1.35 'Space Grotesk',sans-serif}
                 .interest-list .interest-icon{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:9px;background:#bcff4212;color:var(--lime);box-shadow:inset 0 0 0 1px #bdff4226}
                 .interest-list li:is(:hover,:active){border-color:#bdff42aa;box-shadow:inset 3px 0 var(--lime),0 6px 16px #0003;color:var(--lime)}
                 .interest-list li:is(:hover,:active) .interest-icon{color:#10160d;background:var(--lime);box-shadow:0 0 16px #bcff4238}
