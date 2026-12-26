@@ -152,7 +152,7 @@
 
 <!-- Fonts -->
 <link
-  href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap"
   rel="stylesheet"
 />
 
@@ -160,9 +160,9 @@
   <style>
     :root {
       --display-face: "Chakra Petch", "Trebuchet MS", sans-serif;
-      --terminal-face: "JetBrains Mono", Consolas, monospace;
+      --terminal-face: var(--display-face);
     }
-    body.font-body, #root p { font-family: Inter, system-ui, sans-serif; }
+    body, #root#root *, #pa-intro *, #pa-recovery, #pa-recovery *, body :is(dialog,dialog *) { font-family: var(--display-face) !important; }
     #root .font-display, #root main :is(h1,h2,h3), #root header nav > a,
     #root #hall-of-fame .honor h3 { font-family: var(--display-face); }
     #root header nav > a { font-weight: 700; letter-spacing: .07em; }
