@@ -3,6 +3,11 @@ import { Check, Send, Radar, Network, ListChecks, MousePointer2, ShieldCheck, Ba
 import SectionHeading from "../components/SectionHeading";
 import { methodology } from "../data/content";
 
+function tapTiming(person:number, far:boolean, finger:number) {
+  const beat = (far ? [0.14,0.33,0.05,0.62] : [0,0.23,0.52,0.76])[finger]
+  return {animationDuration:(2.05+person*.22+finger*.09)+'s', animationDelay:-(beat+person*.41)+'s'}
+}
+
 export default function Methodology() {
   const panel = useRef<HTMLDivElement>(null);
   const [visible,setVisible] = useState(false);
@@ -82,16 +87,22 @@ export default function Methodology() {
               </g>
               {[-205,0].map((offset,person)=>(
                 <g key={offset} transform={'translate('+offset+' 0)'} clipPath="url(#deskKeys)" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M347 251L424 248V264H347Z" fill="#10151b"/>
-                  {[369,380,391,402,413].map((x,i)=><rect key={x} x={x} y="261" width="8" height="1.6" rx=".8" fill="#aeff56" className="tapGlow" style={{animationDelay:-(i*.17+person*.31)+'s'}}/>)}
+                  <path d="M346 251L420 247L414 262L346 264Z" fill="#10151b" stroke="#455257"/>
+                  <path d="M346 263L414 261L412 264H346Z" fill="#313c42"/>
+                  {[0,1,2,3].map(row=>Array.from({length:11},(_,col)=>(
+                    <rect key={row*11+col} x={363+col*5-row} y={251+row*3-col*.21} width="4.2" height="2.2" rx=".6" fill="#34403e" stroke="#798977" strokeWidth=".35"/>
+                  )))}
                   {[true,false].map(far=>(
-                    <g key={String(far)} transform={far?'translate(391 236) scale(.83)':'translate(358 241)'}>
+                    <g key={String(far)} transform={far?'translate(379 237) scale(.82)':'translate(358 241)'}>
+                      {[39,35,30,24].map((x,finger)=>(
+                        <rect key={x} x={x-2} y="16" width="4.3" height="2.2" rx=".6" fill="#bdff46" className="tapGlow" style={tapTiming(person,far,finger)}/>
+                      ))}
                       <g className="typingPalm" style={{animationDelay:-(person*.49+(far ? .72:0))+'s'}}>
                         <path d="M0 3Q12 -3 22 -2Q33 -2 39 7Q43 14 37 16L28 14Q22 12 17 16Q11 20 0 17Z" fill="url(#palmTone)" stroke="#713727" strokeWidth="1.1"/>
                         <path d="M7 5Q18 -1 24 1" stroke="#ffe0b9" strokeWidth="1.4"/>
                         {[0,1,2,3].map((finger)=>(
-                          <g key={finger} transform={'translate('+(29-finger*4.4)+' '+(finger*1.65)+') scale(' + [1,1.02,.94,.76][finger]+')'}>
-                            <g className="typingFinger" style={{animationDuration:(.72+person*.11+finger*.09)+'s',animationDelay:-(finger*.21+person*.37+(far ? .2:0))+'s'}}>
+                          <g key={finger} transform={'translate('+(29-finger*4.4)+' '+([1,.7,1.9,4.6][finger])+') scale(' + [1,1.02,.94,.76][finger]+')'}>
+                            <g className="typingFinger" style={tapTiming(person,far,finger)}>
                               <path d="M0 0Q10 1 13 11Q14 16 10 15Q8 15 7 12Q5 8 0 7" fill="#ffb589" stroke="#b55a40" strokeWidth="1"/>
                               <path d="M0 1Q6 2 9 6" stroke="#ffdbac" strokeWidth="1.4"/>
                             </g>
@@ -190,17 +201,17 @@ export default function Methodology() {
 .mission .bountyChat>div:after{content:'';position:absolute;top:100%;left:48%;width:1.45cqw;height:1.45cqw;transform:translateY(-50%) rotate(45deg);background:#071313;border:solid var(--tone);border-width:0 1px 1px 0}
 .mission .lineFound{--tone:#bdff46;left:65%;transform:translateX(-50%);animation:foundTalk 7s ease-in-out infinite}
 .mission .lineFound strong{color:var(--tone)}
-.mission .lineReply{--tone:#63ffe0;left:34%;transform:translateX(-50%);animation:replyTalk 7s ease-in-out infinite}
-.mission .bountyChat .lineReply{color:#8affeb}
+.mission .lineReply{--tone:#bdff46;left:34%;transform:translateX(-50%);animation:replyTalk 7s ease-in-out infinite}
+.mission .bountyChat .lineReply{color:var(--tone)}
 @keyframes foundTalk{0%,94%,100%{opacity:0;transform:translate(-50%,5px) scale(.92)}6%,84%{opacity:1;transform:translateX(-50%)}}
 @keyframes replyTalk{0%,34%,98%,100%{opacity:0;transform:translate(-50%,5px) scale(.92)}40%,90%{opacity:1;transform:translateX(-50%)}}
 @container(max-width:440px){.mission .lineReply{left:30%}.mission .lineFound{left:67%}.mission .bountyChat>div{font-size:3cqw}}
 .mission .room img{position:absolute;width:140.51%;max-width:none;top:-32%;left:0}
 .mission .typingPalm,.mission .typingFinger{transform-box:fill-box;transform-origin:left center;animation:palmShift 2.8s ease-in-out infinite}
 .mission .typingFinger{animation-name:softPress;transform-origin:8% 25%}
-.mission .tapGlow{animation:keyFlash 1.3s infinite}
-@keyframes palmShift{0%,100%{transform:translate(0,0)}24%{transform:translate(1px,-1px) rotate(-2deg)}43%,52%{transform:translate(2px,0)}73%{transform:translate(-1px,-1px) rotate(-3deg)}}
-@keyframes softPress{0%,52%,100%{transform:rotate(-9deg)}15%{transform:rotate(5deg)}27%{transform:rotate(-5deg)}66%{transform:rotate(-13deg)}78%{transform:rotate(6deg)}}
+.mission .tapGlow{opacity:0;animation:keyFlash 2s ease-in-out infinite}
+@keyframes palmShift{0%,100%{transform:none}32%{transform:translate(.7px,-.4px)}74%{transform:translate(-.6px,.2px)}}
+@keyframes softPress{0%,22%,43%,67%,100%{transform:rotate(-8deg)}6%,49%{transform:rotate(-16deg)}12%,55%{transform:translateY(.7px) rotate(2deg)}}
 .mission .partnerHead{transform-origin:136px 190px;animation:partnerNod 5.2s ease-in-out infinite}
 .mission .partnerEyes{transform-origin:150px 158px;animation:partnerBlink 4.1s infinite}
 @keyframes partnerNod{0%,60%,100%{transform:rotate(2deg)}72%,86%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}}
@@ -214,7 +225,7 @@ export default function Methodology() {
 @keyframes researchPing{0%,100%{opacity:1}65%,90%{opacity:.2}}
 @keyframes researchFeed{to{transform:translateY(-50px)}}
 @keyframes researchSignal{from{opacity:.3;transform:scaleX(.4)}to{opacity:1;transform:scaleX(1)}}
-@keyframes keyFlash{0%,70%,100%{opacity:.18}80%{opacity:1;filter:drop-shadow(0 0 3px #adff38)}}
+@keyframes keyFlash{0%,8%,21%,51%,64%,100%{opacity:0;transform:none}12%,55%{opacity:.95;transform:translateY(.7px)}}
 .mission .monitor{position:absolute;left:55%;top:13%;width:22%;height:28%;background:radial-gradient(#10241b,#020606);display:grid;justify-items:center;align-content:center;font:700 1.65cqw var(--mono);text-transform:uppercase;gap:1cqw;overflow:hidden;transform:rotate(.6deg)}
 .mission .monitor svg{width:4cqw;height:4cqw;filter:drop-shadow(0 0 6px currentColor);animation:labPulse 1.5s infinite alternate}
 .mission .monitor:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 94%,#aaff5533);border-bottom:1px solid #baff4299;animation:labScan 2.6s linear infinite}
