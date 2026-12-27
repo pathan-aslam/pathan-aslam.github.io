@@ -236,7 +236,7 @@ function TypedIntro(){
   return <><h1 aria-label={name} className={count<name.length?"typing":""}>{name.slice(0,Math.min(count,7))}<span>{name.slice(7,count)}</span></h1>
     <h2 aria-label={title}>
       <span aria-hidden="true" style={{gridArea:"1 / 1",visibility:"hidden"}}>{title}</span>
-      <span style={{gridArea:"1 / 1"}} className={count>=name.length && count<total?"typing":""}>{visibleTitle.slice(0,accentStart)}<span style={{color:"var(--lime)"}}>{visibleTitle.slice(accentStart)}</span></span>
+      <span style={{gridArea:"1 / 1"}} className={count>=name.length && count<total?"typing":""}>{visibleTitle.slice(0,4)}<span style={{color:"var(--lime)"}}>{visibleTitle.slice(4,10)}</span>{visibleTitle.slice(10,accentStart)}<span style={{color:"var(--lime)"}}>{visibleTitle.slice(accentStart)}</span></span>
     </h2></>;
 }
 
