@@ -192,16 +192,17 @@
   <style>
     #pa-intro{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;background:#050908;animation:pa-out .2s 1.6s forwards}
     #pa-intro button{background:none;border:none;padding:0;cursor:pointer}
-    #pa-intro span{display:block;margin-top:14px;color:#baff45;font:700 clamp(14px,4vw,18px)/1.4 monospace;letter-spacing:.18em;text-indent:.18em;text-align:center;text-transform:uppercase;text-shadow:0 0 16px #baff4540}
-    #pa-intro{overflow:hidden}
-    #pa-intro span{white-space:nowrap;transition:transform .18s,color .18s,text-shadow .18s}
-    #pa-intro b{display:inline-block;--from:-32vw;animation:word-in .5s cubic-bezier(.18,.8,.24,1) both}
-    #pa-intro b+b{--from:32vw}
-    @keyframes word-in{from{opacity:0;transform:translateX(var(--from))}to{opacity:1;transform:none}}
-    #pa-intro button:is(:hover,:focus-visible) span{transform:scale(1.06);color:#eaffbf;text-shadow:0 0 8px #baff45,0 0 22px #baff4580}
-    #pa-intro img{margin-inline:auto}
-    #pa-intro img{display:block;width:min(40vw,164px,36vh);height:auto;animation:hunter-in .55s ease-out both}
-    @keyframes hunter-in{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+    #pa-intro{overflow:hidden;background:radial-gradient(ellipse at center,#101d10,#030604 65%)}
+    #pa-intro span{display:flex;gap:.36em;font:700 clamp(18px,8.2vw,108px)/1.25 sans-serif;letter-spacing:.055em;text-transform:uppercase;transition:filter .2s}
+    #pa-intro b{--x:-27vw;--ink:#e2ebdf;color:var(--ink);animation:reveal-title .64s cubic-bezier(.2,.76,.24,1) both}
+    #pa-intro b+b{--x:27vw;--ink:#baff45;filter:drop-shadow(0 0 .16em #baff4538)}
+    @supports (background-clip:text){
+      #pa-intro b{background:linear-gradient(110deg,var(--ink) 40%,white 50%,var(--ink) 60%) 100% 0/300% 100%;background-clip:text;color:transparent;animation:reveal-title .64s cubic-bezier(.2,.76,.24,1) both,pa-shine .55s .46s linear both}
+      #pa-intro b+b{animation-delay:0s,.72s}
+    }
+    @keyframes reveal-title{from{opacity:0;transform:translateX(var(--x)) scale(1.22);filter:blur(8px)}to{opacity:1;transform:none}}
+    @keyframes pa-shine{from{background-position:100% 0}to{background-position:0 0}}
+    #pa-intro button:is(:hover,:focus-visible) span{filter:drop-shadow(0 0 .14em #baff4555)}
     #pa-intro.ready{animation:pa-out .2s ease-in forwards}
     @keyframes pa-out{to{opacity:0;visibility:hidden;transform:scale(1.035)}}
     @media(prefers-reduced-motion:reduce),(max-height:320px){#pa-intro{display:none}#pa-intro *{animation:none!important}}
@@ -219,7 +220,7 @@
 
   <body class="bg-ink-950 text-mist-100 font-body antialiased">
     <div id="pa-intro">
-      <button type="button" aria-label="Skip intro"><img src="/assets/hunter.svg" alt="" width="164" height="164"><span><b>Silent</b> <b>Hacker</b></span></button>
+      <button type="button" aria-label="Skip intro"><span><b>Silent</b> <b>Hacker</b></span></button>
     </div>
     <div id="root"></div>
     <script>
@@ -246,7 +247,7 @@
           if (root.querySelector('#main-content') || performance.now() >= deadline) intro.classList.add('ready');
           else requestAnimationFrame(ready);
         }
-        setTimeout(ready, 850);
+        setTimeout(ready, 1300);
         setTimeout(close, 1800);
       })();
     </script>
