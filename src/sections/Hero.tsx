@@ -223,7 +223,7 @@ export const theme = `
 
 function TypedIntro(){
   const name="Pathan Aslam";
-  const title="Bug Hunter & Security Researcher";
+  const title="Bug Hunter & Web Security Researcher";
   const total=name.length+title.length;
   const [count,setCount]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches ? total : 0);
   useEffect(()=>{
@@ -286,7 +286,7 @@ export default function Hero(){
       <div>
         <div className="call-sign"><span className="hunter-avatar"><span className="hunter-photo"><img src="./assets/profile.png" alt="Pathan Aslam" /></span></span><span className="terminal-line">0xaslam_xploit ~ $ whoami</span></div>
         <TypedIntro />
-        <p>I research access control, account recovery and session security in web apps and APIs. I’m open to web and API security roles and research collaborations.</p>
+        <p>I test web applications and APIs for flaws in access control, password recovery and session management. I’m open to application security roles and bug bounty collaborations.</p>
         <SocialLinks />
       </div>
       <Earth />
