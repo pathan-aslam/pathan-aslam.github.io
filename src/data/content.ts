@@ -12,7 +12,7 @@ export const profile = {
   aboutShort:
     "Pathan Aslam is a Bug Bounty Hunter and Web & API Security Researcher who identifies security vulnerabilities and helps organizations strengthen their defenses through responsible disclosure — with a Top 1% TryHackMe ranking earned through consistent, hands-on practice.",
   aboutLong:
-    "I’m Pathan Aslam, a bug bounty hunter and web & API security researcher from Bhavnagar, Gujarat. When I test an app, I often start by asking, “What should one user be able to see that another can’t?”\n\nI focus on how apps handle accounts, permissions and private data. I test with accounts I control, check who could be affected and write reports that help developers reproduce and fix the issue.\n\nHands-on practice put me in the top 1% on TryHackMe. My responsible disclosures have earned Hall of Fame recognition from TATA Motors, HDFC Life, ixigo, Max Healthcare, ClearTax, HelloAeterna, PESCHECK and TrekMail.",
+    "I’m Pathan Aslam (0xaslam_xploit), a bug bounty hunter and web and API security researcher based in Bhavnagar, Gujarat, India.\n\nMy research often starts with two accounts I control. Can one account read the other’s private data? If I find a permissions issue, I document who’s affected and share a private report that helps developers reproduce and fix it.\n\nHands-on practice put me in the top 1% on TryHackMe. My responsible disclosures have earned Hall of Fame recognition from TATA Motors, HDFC Life, ixigo, Max Healthcare, ClearTax, HelloAeterna, PESCHECK and TrekMail.",
   links: {
     linkedin: "https://www.linkedin.com/in/aslam-pathan/",
     youtube: "https://youtube.com/@pathanaslam1280?si=q5htlVMRd8xL7Vv4",
