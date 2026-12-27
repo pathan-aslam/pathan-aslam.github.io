@@ -55,7 +55,33 @@ export default function Footer() {
 
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-mist-100/[0.06] pt-6 text-xs text-mist-500 sm:flex-row sm:items-center sm:justify-between">
+        <svg viewBox="0 0 1000 142" aria-hidden="true" className="mt-10 block w-full"
+          onPointerMove={e=>{
+            const box=e.currentTarget.getBoundingClientRect();
+            const light=e.currentTarget.querySelector('radialGradient');
+            light?.setAttribute('cx',String(1000*(e.clientX-box.left)/box.width));
+            light?.setAttribute('cy',String(142*(e.clientY-box.top)/box.height));
+          }}
+          onPointerLeave={e=>{
+            const light=e.currentTarget.querySelector('radialGradient');
+            light?.setAttribute('cx','500');
+            light?.setAttribute('cy','88');
+          }}>
+          <title>ASLAM</title>
+          <defs>
+            <radialGradient id="aslam-light" gradientUnits="userSpaceOnUse" cx="500" cy="88" r="330" gradientTransform="matrix(1 0 0 .62 0 30)">
+              <stop stopColor="var(--lime)"/><stop offset=".46" stopColor="#749d40"/><stop offset="1" stopColor="#293128"/>
+            </radialGradient>
+          </defs>
+          <path fill="url(#aslam-light)" fillRule="evenodd" d="
+            M2 138 72 4H123L193 138H147L135 113H59L47 138Z M75 81H119L97 36Z
+            M387 4V37H259Q246 37 246 47Q246 56 259 56H349Q393 56 393 96Q393 138 349 138H208V105H338Q351 105 351 95Q351 86 338 86H248Q204 86 204 46Q204 4 248 4Z
+            M411 4H454V102H573V138H425L411 124Z
+            M584 138 654 4H705L775 138H729L717 113H641L629 138Z M657 81H701L679 36Z
+            M788 138V4H838L893 75L948 4H998V138H957V61L904 127H882L829 61V138Z"/>
+        </svg>
+
+        <div className="mt-8 flex flex-col gap-2 border-t border-mist-100/[0.06] pt-6 text-xs text-mist-500 sm:flex-row sm:items-center sm:justify-between">
           <p style={{color:"var(--lime)"}}>© {year} {profile.name}. Built for security research &amp; responsible disclosure.</p>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist-600">
             status: <span className="text-signal-bright">online</span>
