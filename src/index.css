@@ -410,3 +410,12 @@ body {
   #root #focus .glass-card:is(:hover,:active) .h-11{transform:rotate(-8deg) scale(1.12);box-shadow:0 0 20px #baff4533}
   #root .glass-card:is(:hover,:active) .practice-logo::before{transform:rotate(90deg);box-shadow:0 0 18px #baff4533}
 }
+
+/* Keep the footer spotlight dormant until hover. */
+.site-footer svg:has(#aslam-light):not(:hover) path{fill:#353835}
+@media (hover:none){.site-footer svg:has(#aslam-light) path{fill:#353835}}
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+  html,body,body *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%227%22%20fill%3D%22%23c0ff42%22%20stroke%3D%22%2314180c%22%2F%3E%3C%2Fsvg%3E") 10 10,auto!important}
+  body :is(a,button,[role=button],summary,label[for]),body :is(a,button,[role=button],summary,label[for]) *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%2226%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23c0ff42%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%223%22%20fill%3D%22%23c0ff42%22%2F%3E%3C%2Fsvg%3E") 13 13,pointer!important}
+  body :is(input:not([type]),input[type=text],input[type=search],textarea,[contenteditable=true]){cursor:text!important}
+}
