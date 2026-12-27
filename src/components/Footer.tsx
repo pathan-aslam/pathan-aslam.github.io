@@ -1,7 +1,7 @@
 import SocialLinks from "./SocialLinks";
 
 import { navHref } from "../navHref";
-import { nav, profile } from "../data/content";
+import { profile } from "../data/content";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -19,7 +19,7 @@ export default function Footer() {
         .site-footer .font-display:is(:hover,:focus-visible) svg{transform:rotate(-14deg);filter:drop-shadow(0 0 5px #bcff44)}
       `}</style>
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[1fr_auto] xl:items-center">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.65fr] lg:items-center">
           <div className="min-w-0">
             <a href={navHref("#home")} className="flex items-center gap-2 font-display text-base font-semibold text-mist-100">
               <span className="pa-brand"><img src="/assets/hunter.svg" alt="" width="64" height="64" /></span>
@@ -31,25 +31,10 @@ export default function Footer() {
             <p className="mt-4 max-w-sm text-sm text-mist-400">
               Research responsibly. Learn continuously. Secure everything.
             </p>
-            <div className="mt-6"><SocialLinks /></div>
           </div>
 
           <div className="min-w-0">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-mist-500">Navigate</h3>
-            <ul className="mt-2 flex items-center gap-2 overflow-x-auto p-2 whitespace-nowrap">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a href={navHref(item.href)} data-link="section"
-                    aria-current={location.pathname===navHref(item.href) && ["#appreciation-letters","#certificates","#hall-of-fame"].includes(item.href)?"true":undefined}
-                    onPointerMove={e=>{
-                      const link=e.currentTarget;
-                      link.style.setProperty("--spot",e.clientX-link.getBoundingClientRect().left+"px");
-                    }} className="text-sm text-mist-400 transition-colors hover:text-signal-bright">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks />
           </div>
 
 
