@@ -1,9 +1,25 @@
+import { useEffect, useRef } from "react";
 import SocialLinks from "./SocialLinks";
 
 import { navHref } from "../navHref";
 import { profile } from "../data/content";
 
 export default function Footer() {
+  const signature = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const frame = signature.current;
+    if (!frame || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+        frame.classList.add('in-view');
+      } else if (!entry.isIntersecting) {
+        frame.classList.remove('in-view');
+      }
+    }, { threshold: [0, 0.12] });
+    frame.classList.add('observed');
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
   const year = new Date().getFullYear();
 
   return (
@@ -17,6 +33,21 @@ export default function Footer() {
         #root .site-footer h3{color:var(--lime)}
         .site-footer .font-display svg{transition:transform .35s,filter .35s}
         .site-footer .font-display:is(:hover,:focus-visible) svg{transform:rotate(-14deg);filter:drop-shadow(0 0 5px #bcff44)}
+        .signature-frame{overflow:hidden;padding:10px 0;margin:30px 0 -10px}
+        .signature-frame svg{transition:filter .35s ease}
+        .signature-frame svg[data-lit]{filter:drop-shadow(0 3px 5px #baff4533)}
+        @media(prefers-reduced-motion:no-preference){
+          .signature-frame.observed>div{transform:translateY(115%);opacity:0}
+          .signature-frame.observed.in-view>div{transform:translateY(0);opacity:1;transition:transform 1.05s cubic-bezier(.19,1,.22,1),opacity .65s ease-out}
+          .signature-frame svg{transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+          .signature-frame svg[data-lit]{transform:translateY(-3px)}
+        }
+        @media(hover:hover) and (pointer:fine){
+          .signature-frame:hover svg{filter:drop-shadow(0 4px 6px #baff4538)}
+        }
+        @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+          .signature-frame:hover svg{transform:translateY(-5px)}
+        }
       `}</style>
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.65fr] lg:items-center">
@@ -40,7 +71,9 @@ export default function Footer() {
 
         </div>
 
-        <svg viewBox="0 0 1000 142" aria-hidden="true" className="mt-10 block w-full"
+        <div ref={signature} className="signature-frame" aria-hidden="true">
+          <div>
+        <svg viewBox="0 0 1000 142" aria-hidden="true" className="block w-full"
           onPointerMove={e=>{
             const box=e.currentTarget.getBoundingClientRect();
             const light=e.currentTarget.querySelector('radialGradient');
@@ -65,6 +98,8 @@ export default function Footer() {
             M584 138 654 4H705L775 138H729L717 113H641L629 138Z M657 81H701L679 36Z
             M788 138V4H838L893 75L948 4H998V138H957V61L904 127H882L829 61V138Z"/>
         </svg>
+          </div>
+        </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-mist-100/[0.06] pt-6 text-xs text-mist-500 sm:flex-row sm:items-center sm:justify-between">
           <p style={{color:"var(--lime)"}}>© {year} {profile.name}. Built for security research &amp; responsible disclosure.</p>
