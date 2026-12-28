@@ -84,12 +84,19 @@ export default function Navbar() {
 #root header nav .menuTrigger{display:none}
 @media(max-width:1023px){
  #root header nav{position:relative;justify-content:space-between;padding:8px 4vw}
- #root#root header nav .menuTrigger{display:grid;place-content:center;gap:5px;width:46px;height:46px;padding:0;color:var(--lime);background:linear-gradient(155deg,#2a3721,#0e140d);border:1px solid #839c5a;border-radius:13px;clip-path:none;box-shadow:inset 0 1px #ffffff38,0 4px #25341b,0 6px 16px #0008}
- .menuTrigger i{display:block;width:21px;height:2px;background:currentColor;border-radius:3px;transition:transform .24s,opacity .2s}
- .menuTrigger i:nth-child(2){width:15px;justify-self:end}
- .menuTrigger[aria-expanded=true] i:first-child{transform:translateY(7px) rotate(45deg)}
- .menuTrigger[aria-expanded=true] i:nth-child(2){opacity:0}
- .menuTrigger[aria-expanded=true] i:last-child{transform:translateY(-7px) rotate(-45deg)}
+ #root#root header nav .menuTrigger{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;width:98px;height:46px;padding:0;color:#101806;background:linear-gradient(160deg,#e3ff99,#baff45 55%,#9cdd31);border:1px solid #deff9c;border-radius:13px;clip-path:none;box-shadow:inset 0 2px #ffffff80,0 4px #537d19,0 6px 19px #baff4526;transition:transform .2s,box-shadow .2s;touch-action:manipulation}
+ #root header nav .menuTrigger span{font:700 12px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:inherit}
+ #root header nav .menuTrigger svg{display:block;width:24px;height:24px;flex:none;transition:transform .32s}
+ #root#root header nav .menuTrigger[aria-expanded=true]{color:#caff67;background:linear-gradient(145deg,#283a18,#0d1609);border-color:#baff45;box-shadow:inset 0 2px 7px #0009,0 0 18px #baff4538}
+ #root header nav .menuTrigger[aria-expanded=true] svg{transform:rotate(90deg)}
+ #root#root header nav .menuTrigger:focus-visible{outline:2px solid white;outline-offset:4px}
+ #root#root header nav .menuTrigger:active{box-shadow:inset 0 3px 6px #0005,0 1px #53801a}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){#root#root header nav .menuTrigger:hover:not(:active){transform:perspective(260px) rotateX(10deg) translateY(-2px);box-shadow:0 5px #537d19,0 7px 24px #baff4555}}
+ @media(prefers-reduced-motion:no-preference){
+  #mobile-nav[data-open=true] li{animation:navReveal .28s backwards ease-out}
+  #mobile-nav li:nth-child(2){animation-delay:45ms} #mobile-nav li:nth-child(3){animation-delay:90ms} #mobile-nav li:nth-child(4){animation-delay:135ms}
+  @keyframes navReveal{from{opacity:0;transform:perspective(420px) rotateX(-24deg) translateY(-6px)}}
+ }
  #root header nav #mobile-nav{display:none;position:absolute;right:4vw;top:calc(100% + 8px);width:min(92vw,380px);max-height:calc(100dvh - 108px);overflow:auto;gap:10px;padding:14px;border:1px solid #59733c;border-radius:20px;background:radial-gradient(ellipse at top right,#26361c,transparent 75%),#0b100b;box-shadow:inset 0 1px #d6ffac38,0 5px #1a2414,0 24px 44px #000b;transform-origin:top right}
  #root header nav #mobile-nav[data-open=true]{display:grid;animation:panelIn .32s ease-out both}
  #root#root header nav #mobile-nav a[data-link]{display:flex;justify-content:flex-start;gap:14px;padding:12px 16px;min-height:54px;font-size:15px;border-radius:12px;clip-path:none;background:linear-gradient(160deg,#20291e,#111710);border:1px solid #394a31;box-shadow:inset 0 1px #ffffff16,0 3px #060906}
@@ -115,7 +122,10 @@ export default function Navbar() {
         </a>
 
         <button type="button" className="menuTrigger" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu':'Open menu'} onClick={()=>setOpen(v=>!v)}>
-          <i/><i/><i/>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+            <path d={open ? 'M5 5L19 19M5 19L19 5' : 'M3 5H21M3 12H21M3 19H21'} />
+          </svg>
+          <span>{open ? 'Close' : 'Menu'}</span>
         </button>
         <ul id="mobile-nav" data-open={open} className="hidden items-center gap-1 lg:flex">
           {nav.map((item,index) => (
