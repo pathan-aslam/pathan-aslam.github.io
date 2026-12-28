@@ -2,7 +2,64 @@ import { useEffect, useState } from "react";
 import { navHref } from "../navHref";
 import { nav } from "../data/content";
 
+function useTouchFeedback() {
+  useEffect(() => {
+    const ring = document.createElement('div');
+    ring.className = 'touch-ring';
+    ring.setAttribute('aria-hidden','true');
+    document.body.appendChild(ring);
+    let timer = 0;
+    let word: SVGSVGElement | null = null;
+    const hide = () => {
+      ring.style.opacity = '0';
+      word?.removeAttribute('data-lit');
+      word = null;
+    };
+    const finish = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(hide, 260);
+    };
+    const track = (event: TouchEvent) => {
+      clearTimeout(timer);
+      if (event.touches.length !== 1) return hide();
+      const {clientX:x,clientY:y} = event.touches[0];
+      ring.style.transform = 'translate3d('+(x-21)+'px,'+(y-21)+'px,0)';
+      ring.style.opacity = '1';
+      const light = document.getElementById('aslam-light');
+      const svg = light?.closest('svg');
+      if (!light || !svg) return;
+      const box = svg.getBoundingClientRect();
+      if (x<box.left || x>box.right || y<box.top || y>box.bottom || !box.width) {
+        word?.removeAttribute('data-lit');
+        word = null;
+        return;
+      }
+      word = svg;
+      svg.setAttribute('data-lit','true');
+      light.setAttribute('cx',String(1000*(x-box.left)/box.width));
+      light.setAttribute('cy',String(142*(y-box.top)/box.height));
+    };
+    const opts = {passive:true,capture:true};
+    document.addEventListener('touchstart',track,opts);
+    document.addEventListener('touchmove',track,opts);
+    document.addEventListener('touchend',finish,opts);
+    document.addEventListener('touchcancel',hide,opts);
+    window.addEventListener('blur',hide);
+    return () => {
+      document.removeEventListener('touchstart',track,true);
+      document.removeEventListener('touchmove',track,true);
+      document.removeEventListener('touchend',finish,true);
+      document.removeEventListener('touchcancel',hide,true);
+      window.removeEventListener('blur',hide);
+      clearTimeout(timer);
+      hide();
+      ring.remove();
+    };
+  }, []);
+}
+
 export default function Navbar() {
+  useTouchFeedback();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -81,11 +138,14 @@ export default function Navbar() {
 @media(min-width:768px) and (max-width:1050px){#root header nav a[data-link=section]{padding:10px 7px;font-size:12px}#root header nav{padding-inline:14px}#root header nav a[data-link=social]{padding:9px;font-size:12px}}
 @media(min-width:768px) and (max-width:880px){#root header nav>a span{font-size:11px}#root header nav a[data-link=section]{padding-inline:5px;font-size:11px}#root header nav a[data-link=social]:after{display:none}}
 @media(prefers-reduced-motion:reduce){#root :is(header,.site-footer) *{animation:none!important;transition:none!important}}
+.touch-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:2147483646;width:42px;height:42px;border:2px solid #baff45;border-radius:50%;background:radial-gradient(circle,#baff45 3px,transparent 4px);box-shadow:0 0 12px #baff4566,inset 0 0 8px #baff4533;opacity:0;transition:opacity .15s}
+#root .site-footer svg[data-lit] path{fill:url(#aslam-light)!important}
+#root .site-footer svg:has(#aslam-light){touch-action:pan-y pinch-zoom}
+@media(prefers-reduced-motion:reduce){.touch-ring{transition:none}}
 #root header nav .menuTrigger{display:none}
 @media(max-width:1023px){
  #root header nav{position:relative;justify-content:space-between;padding:8px 4vw}
- #root#root header nav .menuTrigger{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;width:98px;height:46px;padding:0;color:#101806;background:linear-gradient(160deg,#e3ff99,#baff45 55%,#9cdd31);border:1px solid #deff9c;border-radius:13px;clip-path:none;box-shadow:inset 0 2px #ffffff80,0 4px #537d19,0 6px 19px #baff4526;transition:transform .2s,box-shadow .2s;touch-action:manipulation}
- #root header nav .menuTrigger span{font:700 12px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:inherit}
+ #root#root header nav .menuTrigger{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;width:46px;height:46px;padding:0;color:#101806;background:linear-gradient(160deg,#e3ff99,#baff45 55%,#9cdd31);border:1px solid #deff9c;border-radius:13px;clip-path:none;box-shadow:inset 0 2px #ffffff80,0 4px #537d19,0 6px 19px #baff4526;transition:transform .2s,box-shadow .2s;touch-action:manipulation}
  #root header nav .menuTrigger svg{display:block;width:24px;height:24px;flex:none;transition:transform .32s}
  #root#root header nav .menuTrigger[aria-expanded=true]{color:#caff67;background:linear-gradient(145deg,#283a18,#0d1609);border-color:#baff45;box-shadow:inset 0 2px 7px #0009,0 0 18px #baff4538}
  #root header nav .menuTrigger[aria-expanded=true] svg{transform:rotate(90deg)}
@@ -125,7 +185,6 @@ export default function Navbar() {
           <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
             <path d={open ? 'M5 5L19 19M5 19L19 5' : 'M3 5H21M3 12H21M3 19H21'} />
           </svg>
-          <span>{open ? 'Close' : 'Menu'}</span>
         </button>
         <ul id="mobile-nav" data-open={open} className="hidden items-center gap-1 lg:flex">
           {nav.map((item,index) => (
