@@ -3,6 +3,31 @@ import { navHref } from "../navHref";
 import { nav } from "../data/content";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: Event) => {
+      if (event.target instanceof Element && !event.target.closest('header nav')) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        document.querySelector<HTMLButtonElement>('.menuTrigger')?.focus();
+      }
+    };
+    const desktop = matchMedia('(min-width:1024px)');
+    const close = () => setOpen(false);
+    desktop.addEventListener('change',close);
+    document.addEventListener('pointerdown',outside);
+    document.addEventListener('focusin',outside);
+    document.addEventListener('keydown',escape);
+    return () => {
+      desktop.removeEventListener('change',close);
+      document.removeEventListener('pointerdown',outside);
+      document.removeEventListener('focusin',outside);
+      document.removeEventListener('keydown',escape);
+    };
+  }, [open]);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("#home");
 
@@ -56,30 +81,31 @@ export default function Navbar() {
 @media(min-width:768px) and (max-width:1050px){#root header nav a[data-link=section]{padding:10px 7px;font-size:12px}#root header nav{padding-inline:14px}#root header nav a[data-link=social]{padding:9px;font-size:12px}}
 @media(min-width:768px) and (max-width:880px){#root header nav>a span{font-size:11px}#root header nav a[data-link=section]{padding-inline:5px;font-size:11px}#root header nav a[data-link=social]:after{display:none}}
 @media(prefers-reduced-motion:reduce){#root :is(header,.site-footer) *{animation:none!important;transition:none!important}}
+#root header nav .menuTrigger{display:none}
 @media(max-width:1023px){
- #root header nav{display:flex;gap:1.4vw;padding:10px 2vw;justify-content:center}
- #root header nav>ul{display:grid;grid-template-columns:1fr 1.85fr 1.8fr 1.1fr;gap:clamp(3px,1vw,9px);flex:1;max-width:600px}
- #root header nav>ul li{min-width:0}
- #root#root header nav a[data-link=section]{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0;font-size:clamp(10px,2.95vw,14px);letter-spacing:-.025em;border:1px solid #435038;border-radius:9px;clip-path:none;background:linear-gradient(#222a20,#10150f);box-shadow:inset 0 1px #ffffff17,0 3px #060904,0 6px 10px #0006;touch-action:manipulation}
- #root#root header nav a[data-link=section]:is([aria-current],:focus-visible,:active){color:var(--lime);border-color:var(--lime);background:linear-gradient(#334821,#121d0b);box-shadow:inset 0 1px #edffbb66,0 3px #44691c,0 0 15px #baff4226}
-}
-@media(max-width:639px){
- #root header nav>a>span:last-child{display:none}
- #root#root header nav>a .pa-brand,#root#root header nav>a img{width:9vw;height:9vw;max-width:44px;max-height:44px;min-width:0}
-}
-@media(max-width:1023px) and (hover:hover){
- #root#root header nav a[data-link=section]:hover{color:var(--lime);border-color:var(--lime);background:radial-gradient(65px at var(--spot,50%) 100%,#baff4244,transparent),#172111}
-}
-@media(max-width:1023px) and (hover:hover) and (prefers-reduced-motion:no-preference){
- #root#root header nav a[data-link=section]:hover{transform:perspective(300px) rotateX(9deg) translateY(-2px)}
+ #root header nav{position:relative;justify-content:space-between;padding:8px 4vw}
+ #root#root header nav .menuTrigger{display:grid;place-content:center;gap:5px;width:46px;height:46px;padding:0;color:var(--lime);background:linear-gradient(155deg,#2a3721,#0e140d);border:1px solid #839c5a;border-radius:13px;clip-path:none;box-shadow:inset 0 1px #ffffff38,0 4px #25341b,0 6px 16px #0008}
+ .menuTrigger i{display:block;width:21px;height:2px;background:currentColor;border-radius:3px;transition:transform .24s,opacity .2s}
+ .menuTrigger i:nth-child(2){width:15px;justify-self:end}
+ .menuTrigger[aria-expanded=true] i:first-child{transform:translateY(7px) rotate(45deg)}
+ .menuTrigger[aria-expanded=true] i:nth-child(2){opacity:0}
+ .menuTrigger[aria-expanded=true] i:last-child{transform:translateY(-7px) rotate(-45deg)}
+ #root header nav #mobile-nav{display:none;position:absolute;right:4vw;top:calc(100% + 8px);width:min(92vw,380px);max-height:calc(100dvh - 108px);overflow:auto;gap:10px;padding:14px;border:1px solid #59733c;border-radius:20px;background:radial-gradient(ellipse at top right,#26361c,transparent 75%),#0b100b;box-shadow:inset 0 1px #d6ffac38,0 5px #1a2414,0 24px 44px #000b;transform-origin:top right}
+ #root header nav #mobile-nav[data-open=true]{display:grid;animation:panelIn .32s ease-out both}
+ #root#root header nav #mobile-nav a[data-link]{display:flex;justify-content:flex-start;gap:14px;padding:12px 16px;min-height:54px;font-size:15px;border-radius:12px;clip-path:none;background:linear-gradient(160deg,#20291e,#111710);border:1px solid #394a31;box-shadow:inset 0 1px #ffffff16,0 3px #060906}
+ #root#root header nav #mobile-nav a[data-link]::before{content:attr(data-step);position:static;opacity:1;color:var(--lime);font:12px monospace;z-index:auto;background:none}
+ #root#root header nav #mobile-nav a[data-link]::after{content:'›';position:static;margin-left:auto;color:var(--lime);font-size:22px;line-height:1;transform:none;background:none;height:auto;box-shadow:none}
+ #root#root header nav #mobile-nav a:is(:hover,:focus-visible,[aria-current],:active){border-color:var(--lime);color:var(--lime);background:linear-gradient(140deg,#30441b,#11190f);box-shadow:0 3px #3d551d,0 0 16px #baff4222}
+ @keyframes panelIn{from{opacity:0;transform:perspective(650px) rotateX(-16deg) translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
 }
 @media(max-width:1023px) and (prefers-reduced-motion:no-preference){
- #root#root header nav a[data-link=section]:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 3px 7px #0008;transition-duration:80ms}
+ #root#root header nav #mobile-nav a:hover{transform:perspective(450px) rotateX(5deg) translateY(-2px)}
+ #root#root header nav #mobile-nav a:active,#root#root header nav .menuTrigger:active{transform:translateY(2px) scale(.98)}
 }
       `}</style>
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2 sm:px-8">
         <a
-          aria-label="Pathan Aslam" href={navHref("#home")}
+          onClick={()=>setOpen(false)} aria-label="Pathan Aslam" href={navHref("#home")}
           className="flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-mist-100"
         >
           <span className="pa-brand"><img src="/assets/hunter.svg" alt="" width="64" height="64" /></span>
@@ -88,12 +114,15 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {nav.map((item) => (
+        <button type="button" className="menuTrigger" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu':'Open menu'} onClick={()=>setOpen(v=>!v)}>
+          <i/><i/><i/>
+        </button>
+        <ul id="mobile-nav" data-open={open} className="hidden items-center gap-1 lg:flex">
+          {nav.map((item,index) => (
             <li key={item.href}>
               <a
                 href={navHref(item.href)}
-                data-link="section"
+                data-link="section" data-step={String(index+1).padStart(2,"0")} onClick={()=>setOpen(false)}
                 onPointerMove={e=>{
                   const link=e.currentTarget;
                   link.style.setProperty("--spot",e.clientX-link.getBoundingClientRect().left+"px");
