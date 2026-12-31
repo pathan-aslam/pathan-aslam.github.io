@@ -30,6 +30,7 @@ const reportHistory: Record<string, [string,string][]> = {
     ["Missing maximum password length validation during password change","Accepted"],
     ["Missing rate limiting on feedback submissions","Accepted"]
   ],
+  "Codelivly": [["Weak Password Policy Allows the Account Email Address as a Password","Fixed"], ["Current Password Reuse During Password Change","Fixed"]],
   "Sistava": [["Password Policy","Fixed"]],
   "CompletionKit": [["Missing email notification after password change or reset","Fixed"]],
   "TrekMail": [
@@ -61,7 +62,6 @@ const reviewedFindings: Record<string,string[]> = Object.fromEntries(
 );
 const findings: Record<string, string[]> = {
   ...reviewedFindings,
-  "Codelivly": ["Weak Password Policy Allows the Account Email Address as a Password"],
   "PodBanter": [
     "Weak password policy",
     "RSS token exposure in analytics",
