@@ -11,6 +11,7 @@ const awards: {name:string; site?:string; id?:string; file:string; date:string; 
   {name:"Devsly", site:"devsly.io", file:"devsly-certificate", date:"18 November 2026", issuer:"Devsly Security Team"},
   {name:"LeakSnitch", site:"leaksnitch.com", file:"leaksnitch", date:"10 August 2026", issuer:"Certificate of Recognition"},
   {name:"Sistava", site:"sistava.com", file:"sistava", date:"December 2026", issuer:"Certificate of Recognition"},
+  {name:"CyberXYZ", site:"cyberxyz.io", file:"cyberxyz", date:"29 December 2026", issuer:"CyberXYZ Cybersecurity Team"},
   {name:"Zee Entertainment",file:"zee",date:"17 July 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
   {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 April 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
   {name:"DS Group",file:"ds",date:"28 January 2025",issuer:"Certificate Research Program",id:"29f808fa-6661-4165-9c70-dd8f5a99b588"},
